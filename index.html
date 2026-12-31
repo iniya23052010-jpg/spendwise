@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>    
+        <h1>SpendWise AI</h1>
+        <p>Smart Expense Management</p>
+    </header>
+
+    <main>
+        <!-- Registration Page -->
+        <section id="profileSection" class="card">
+            <h2>Welcome! Create Your Profile</h2>
+            <p>Enter your details to get started.</p>
+
+            <form id="profileForm">
+                <label>Full Name</label>
+                <input type="text" id="userName" placeholder="Enter your name" required>
+
+                <label>Email Address</label>
+                <input type="email" id="userEmail" placeholder="Enter your email" required>
+
+                <label>Monthly Budget (₹)</label>
+                <input type="number" id="userBudget" placeholder="Enter monthly budget" min="1" required>
+
+                <button type="submit">Save Profile</button>
+            </form>
+        </section>
+
+        <!-- Expense Dashboard -->
+        <section id="dashboardSection" hidden>
+            <div class="card">
+                <h2 id="welcomeMessage"></h2>
+                <button type="button" id="editProfile">Edit Profile</button>
+            </div>
+
+            <div class="summary">
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <p id="totalExpenses">₹0</p>
+                </div>
+                <div class="card">
+                    <h3>Today's Expenses</h3>
+                    <p id="todayExpenses">₹0</p>
+                </div>
+                <div class="card">
+                    <h3>Monthly Budget</h3>
+                    <p id="monthlyBudget">₹0</p>
+                </div>
+            </div>
+
+            <section class="card">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <label>Expense Name</label>
+                    <input type="text" id="expenseName" placeholder="Example: Food" required>
+
+                    <label>Amount (₹)</label>
+                    <input type="number" id="expenseAmount" min="1" placeholder="Enter amount" required>
+
+                    <label>Category</label>
+                    <select id="expenseCategory" required>
+                        <option value="">Select Category</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Shopping</option>
+                        <option>Education</option>
+                        <option>Bills</option>
+                        <option>Other</option>
+                    </select>
+
+                    <button type="submit">Save Expense</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Expense History</h2>
+                <div id="expenseHistory"></div>
+            </section>
+
+            <section class="card">
+                <h2>AI Expense Analysis</h2>
+                <p id="analysis">Add expenses to see your spending summary.</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
